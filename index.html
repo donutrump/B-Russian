@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A-Russian</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f3f5fa;
+  text-align: center;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 400px;
+  margin: 30px auto;
+}
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 12px;
+  background: #315efb;
+  color: white;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+
+<h1>🇷🇺 A-Russian</h1>
+<p>Learn Russian through quizzes</p>
+
+<div class="card">
+<h2 id="question">What does Привет mean?</h2>
+<button onclick="check('Hello')">Hello</button>
+<button onclick="check('Goodbye')">Goodbye</button>
+<button onclick="check('Thank you')">Thank you</button>
+<p id="result"></p>
+</div>
+
+<script>
+function check(answer) {
+  let result = document.getElementById("result");
+  if(answer === "Hello") {
+    result.innerHTML = "Correct! Молодец!";
+  } else {
+    result.innerHTML = "Wrong! Try again.";
+  }
+}
+</script>
+
+</body>
+</html>
