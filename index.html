@@ -56,6 +56,16 @@ document.getElementById("progress").textContent=
 "Question "+(index+1)+" / "+questions.length;
 document.getElementById("picture").textContent=q.pic;
 document.getElementById("question").textContent="What does "+q.word+" mean?";
+const audioBtn = document.createElement("button");
+audioBtn.textContent = "🔊 Listen";
+audioBtn.onclick = () => {
+  const speech = new SpeechSynthesisUtterance(q.word);
+  speech.lang = "ru-RU";
+  speech.rate = 0.8;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(speech);
+};
+document.getElementById("question").after(audioBtn);
 document.getElementById("result").textContent="";
 document.getElementById("next").style.display="none";
 
