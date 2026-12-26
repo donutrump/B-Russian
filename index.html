@@ -2,58 +2,108 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A-Russian</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B Russian</title>
 <style>
-body {
-  font-family: Arial;
-  background: #f3f5fa;
-  text-align: center;
-  padding: 20px;
-}
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 18px;
-  max-width: 400px;
-  margin: 30px auto;
-}
-button {
-  display: block;
-  width: 100%;
-  padding: 15px;
-  margin: 12px 0;
-  border: none;
-  border-radius: 12px;
-  background: #315efb;
-  color: white;
-  font-size: 17px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{font-size:32px;color:#65a5ff}
+.card{background:#1e293b;padding:25px;border-radius:20px;max-width:420px;margin:20px auto}
+#picture{font-size:85px;margin:20px}
+button{width:100%;padding:16px;margin:8px 0;border:0;border-radius:12px;font-size:18px;background:#334968;color:white}
+button:active{background:#2563eb}
+.correct{background:#15803d}
+.wrong{background:#b91c1c}
+#next{background:#2563eb}
+.small{color:#aab8ca}
 </style>
 </head>
 <body>
 
-<h1>🇷🇺 A-Russian</h1>
-<p>Learn Russian through quizzes</p>
+<h1>B Russian</h1>
+<p class="small">Learn Russian. One question at a time.</p>
 
 <div class="card">
+<p id="progress">Question 1</p>
+<div id="picture">👋</div>
 <h2 id="question">What does Привет mean?</h2>
-<button onclick="check('Hello')">Hello</button>
-<button onclick="check('Goodbye')">Goodbye</button>
-<button onclick="check('Thank you')">Thank you</button>
+<div id="answers"></div>
 <p id="result"></p>
+<button id="next" onclick="nextQuestion()" style="display:none">Next question →</button>
+<p>Score: <span id="score">0</span></p>
 </div>
 
 <script>
-function check(answer) {
-  let result = document.getElementById("result");
-  if(answer === "Hello") {
-    result.innerHTML = "Correct! Молодец!";
-  } else {
-    result.innerHTML = "Wrong! Try again.";
-  }
-}
-</script>
+const questions = [
+{word:"Привет",pic:"👋",answers:["Hello","Goodbye","Thank you"],correct:"Hello"},
+{word:"Спасибо",pic:"🙏",answers:["Please","Thank you","Sorry"],correct:"Thank you"},
+{word:"Кошка",pic:"🐱",answers:["Dog","Cat","Bird"],correct:"Cat"},
+{word:"Собака",pic:"🐶",answers:["Dog","Horse","Fish"],correct:"Dog"},
+{word:"Вода",pic:"💧",answers:["Milk","Water","Juice"],correct:"Water"},
+{word:"Дом",pic:"🏠",answers:["Car","School","House"],correct:"House"},
+{word:"Книга",pic:"📚",answers:["Book","Phone","Table"],correct:"Book"},
+{word:"Яблоко",pic:"🍎",answers:["Banana","Apple","Orange"],correct:"Apple"},
+{word:"Солнце",pic:"☀️",answers:["Moon","Sun","Star"],correct:"Sun"},
+{word:"Молоко",pic:"🥛",answers:["Water","Tea","Milk"],correct:"Milk"}
+];
 
+let index=0;
+let score=0;
+
+function showQuestion(){
+const q=questions[index];
+document.getElementById("progress").textContent=
+"Question "+(index+1)+" / "+questions.length;
+document.getElementById("picture").textContent=q.pic;
+document.getElementById("question").textContent="What does "+q.word+" mean?";
+document.getElementById("result").textContent="";
+document.getElementById("next").style.display="none";
+
+const box=document.getElementById("answers");
+box.innerHTML="";
+q.answers.forEach(answer=>{
+const btn=document.createElement("button");
+btn.textContent=answer;
+btn.onclick=()=>checkAnswer(answer,btn);
+box.appendChild(btn);
+});
+}
+
+function checkAnswer(answer,btn){
+const q=questions[index];
+const buttons=document.querySelectorAll("#answers button");
+buttons.forEach(b=>b.disabled=true);
+
+if(answer===q.correct){
+score++;
+document.getElementById("result").textContent="Correct! Молодец!";
+btn.classList.add("correct");
+}else{
+document.getElementById("result").textContent=
+"Correct answer: "+q.correct;
+btn.classList.add("wrong");
+}
+document.getElementById("score").textContent=score;
+document.getElementById("next").style.display="block";
+}
+
+function nextQuestion(){
+index++;
+if(index>=questions.length){
+document.querySelector(".card").innerHTML=
+"<h2>Quiz completed!</h2><h1>"+score+" / "+questions.length+"</h1><p>Молодец!</p><button onclick='restart()'>Play again</button>";
+return;
+}
+showQuestion();
+}
+
+function restart(){
+index=0;
+score=0;
+location.reload();
+}
+
+showQuestion();
+</script>
 </body>
 </html>
